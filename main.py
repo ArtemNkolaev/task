@@ -11,6 +11,7 @@ MAP_FILE = "map.png"
 
 class GameView(arcade.Window):
     def setup(self):
+        self.z = 10
         self.get_image()
 
     def on_draw(self):
@@ -26,6 +27,27 @@ class GameView(arcade.Window):
             ),
         )
 
+    def on_key_press(self, key, modifiers):
+        if key == arcade.key.PAGEUP:
+            if 0 <= self.z + 1 < 21:
+                self.z += 1
+            elif self.z + 1 > 21:
+                self.z = 21
+            elif self.z + 1 < 0:
+                self.z = 0
+
+            self.get_image()
+
+        elif key == arcade.key.PAGEDOWN:
+            if 0 <= self.z - 1 < 21:
+                self.z -= 1
+            elif self.z - 1 > 21:
+                self.z = 21
+            elif self.z + 1 < 0:
+                self.z = 0
+
+            self.get_image()
+
     def get_image(self):
         l1 = '37.530887'
         l2 = '55.703118'
@@ -33,7 +55,7 @@ class GameView(arcade.Window):
         params = {
             'apikey': "f3a0fe3a-b07e-4840-a1da-06f18b2ddf13",
             'll': f'{l1},{l2}',
-            'z': '8'
+            'z': self.z
         }
 
         response = requests.get(server_address, params=params)
